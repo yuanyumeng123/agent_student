@@ -1,19 +1,26 @@
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
 
-os.environ["OPENAI_BASE_URL"] = "https://api.deepseek.com"
-os.environ["OPENAI_API_KEY"] = "sk-d555cd7dc949471a9e5aa1e9ecb4eaa2"
 
-client = OpenAI()
+load_dotenv()
+
+client = OpenAI(
+    api_key=os.environ.get('DEEPSEEK_API_KEY'),
+    base_url="https://api.deepseek.com",
+)
 
 completion = client.chat.completions.create(
-    model ='deepseek-flash',
+    model="deepseek-flash",
     messages=[
         {
-            "role":"user",
-            "content":"你是谁？"
+            "role": "user",
+            "content": "你是谁？"
         }
     ],
+    stream=False,
+    reasoning_effort="high",
+    extra_body={"thinking": {"type": "enabled"}},
 )
 
 print(completion.choices[0].message.content)
