@@ -14,6 +14,10 @@ completion = client.chat.completions.create(
     model="deepseek-flash",
     messages=[
         {
+            "role": "system",
+            "content": "回复内容不要超过10个字"
+        },
+        {
             "role": "user",
             "content": "你是谁？"
         }
