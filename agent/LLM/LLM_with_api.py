@@ -8,6 +8,7 @@ load_dotenv()
 client = OpenAI(
     api_key=os.environ.get('DEEPSEEK_API_KEY'),
     base_url="https://api.deepseek.com",
+    default_headers={"Accept-Encoding": "gzip, deflate"},
 )
 
 completion = client.chat.completions.create(
